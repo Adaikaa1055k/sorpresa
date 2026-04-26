@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pregunta importante</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffebee;
+        }
+        h1 { color: #d32f2f; text-align: center; }
+        .buttons { display: flex; gap: 20px; align-items: center; }
+        button {
+            padding: 10px 25px;
+            font-size: 18px;
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+        #btnSi { background-color: #4caf50; color: white; }
+        #btnNo { background-color: #f44336; color: white; }
+    </style>
+</head>
+<body>
+
+    <h1 id="pregunta">¿Me amas?</h1>
+    
+    <div class="buttons">
+        <button id="btnSi" onclick="aceptar()">SÍ</button>
+        <button id="btnNo" onclick="crecerSi()">NO</button>
+    </div>
+
+    <script>
+        let fontSize = 18;
+        let paddingX = 25;
+        let paddingY = 10;
+
+        function crecerSi() {
+            fontSize += 20; // El botón SI crece mucho
+            paddingX += 15;
+            paddingY += 10;
+            
+            const btnSi = document.getElementById('btnSi');
+            btnSi.style.fontSize = fontSize + 'px';
+            btnSi.style.padding = paddingY + 'px ' + paddingX + 'px';
+            
+            // Opcional: frases divertidas que cambian al dar "No"
+            const frases = ["¿Segura?", "Piénsalo bien...", "¡A ver, dale al SÍ!", "No tienes opción", "¡Ya casi no hay espacio!"];
+            const randomFrase = frases[Math.floor(Math.random() * frases.length)];
+            document.getElementById('pregunta').innerText = randomFrase;
+        }
+
+        function aceptar() {
+            document.body.innerHTML = `
+                <h1 style="color: #d32f2f;">¡SABÍA QUE SÍ! ❤️</h1>
+                <p style="font-size: 50px;">🥰</p>
+            `;
+        }
+    </script>
+</body>
+</html>
